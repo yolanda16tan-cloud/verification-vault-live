@@ -379,6 +379,16 @@ body>*:not(#cert){display:none!important}#cert{position:static!important;overflo
 #pres.dmsp .pmain{margin-right:27vw}#pres #dmov.dmsp{inset:auto;right:1.5vw;top:9vh;bottom:8vh;left:auto;width:25vw;background:none;padding:0;gap:0;flex-direction:column;justify-content:center;pointer-events:none;z-index:9998}#pres #dmov.dmsp .dmph{height:68vh;width:31vh;flex:none}#pres #dmov .dmcap{background:#1B1138;color:#fff;border-radius:1.2vh;padding:.9vh 1.2vw;margin-bottom:1vh;font-size:1.5vh;line-height:1.35;text-align:center;max-width:25vw}#pres #dmov .dmcap small{display:block;opacity:.65;font-size:1.2vh}#pres.dmsp ~ #ackban{right:28vw}#pres .ptrapp{position:absolute;left:1.6em;right:1.6em;bottom:1em;z-index:6;background:#fff;border:.18em solid #7c3aed;border-radius:1em;padding:.8em 1.1em;box-shadow:0 .5em 1.6em rgba(40,20,90,.3)}#pres .ptk{font-weight:800;font-size:.7em;color:#5b21b6;letter-spacing:.06em}#pres .ptq{font-size:1.05em;font-weight:700;margin:.3em 0}#pres .pts{font-size:.8em;color:var(--mut)}#pres .pta{background:#E5F7EC;border:.12em solid #1E9B57;border-radius:.6em;padding:.4em .7em;margin-top:.4em;font-size:.85em}
 #pres #dmov .dmav{display:grid;grid-template-columns:repeat(5,1fr);gap:.6vh;margin:.6vh 0}#pres #dmov .dmav span{height:6.4vh;border-radius:1vh;background:#efe6ff;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border:.2vh solid transparent}#pres #dmov .dmav span.on{border-color:#4c1d95;background:#e0d0ff}#pres #dmov .dmav img{height:100%;width:auto}#pres #dmov .dmch{display:flex;flex-wrap:wrap;gap:.5vh;margin:.5vh 0}#pres #dmov .dmch span{background:#f1e8fd;border-radius:2vh;padding:.4vh 1vh;font-size:1.15vh;font-weight:700}#pres #dmov .dmch span.on{background:#7c3aed;color:#fff}
 #pres.dmsp #paskov{right:28vw}
+#dmchip{position:fixed;left:50%;transform:translateX(-50%);top:9px;z-index:9998;font-family:inherit;display:flex;flex-direction:column;align-items:center}
+#dmchip .dmcb{display:flex;gap:6px}
+#dmchip .dmcm,#dmchip .dmcr{border:0;border-radius:14px;background:#7c3aed;color:#fff;font:700 13px/1 inherit;padding:9px 14px;cursor:pointer;box-shadow:0 3px 12px #0005}
+#dmchip .dmcr{background:#1f1147;padding:9px 12px;font-size:15px}
+#dmchip .dmcl{order:2;background:#1f1147;color:#fff;border-radius:16px;padding:12px;margin-top:8px;width:640px;max-width:92vw;box-shadow:0 6px 24px #000a}
+#dmchip .dmclh{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;font-weight:700;font-size:13px}
+#dmchip .dmclc{columns:2;column-gap:10px}
+#dmchip .dmcs{break-inside:avoid;padding:5px 8px;margin:2px 0;border-radius:8px;background:#2d1d66;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+#dmchip .dmcs:hover{background:#4c2fa3}#dmchip .dmcs.on{background:#7c3aed}
+#dmchip .dmct{display:inline-block;width:36px}
 .rmr{display:flex;gap:8px;margin-top:8px}.rmr button{flex:1;border:0;border-radius:14px;padding:12px;font:600 .95rem Poppins,system-ui,sans-serif;background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(80,40,160,.12)}.rmr button.go{background:var(--pri2);color:#fff}
 .agpres{background:linear-gradient(135deg,#8E5BFF,#6B3FD4)!important;color:#fff}.agpres .sub{color:#EFE6FF}
 .agr{border-radius:18px;padding:14px;text-align:center;margin-top:10px}.agr.ok{background:var(--okbg);color:var(--ok)}.agr.no{background:var(--nobg);color:var(--no)}.agr.na{background:#F1E8FD;color:var(--pri)}.agr b{display:block;font-size:1.3rem}.agr .em{font-size:2.4rem;line-height:1.1}
@@ -1742,6 +1752,25 @@ function ptrapPanel(){const t=trapState();if(!t||!TR[t.t])return"";const T=TR[t.
  else{const v=trapVotes(t);st=rev?`${v.filter(x=>x.ok).length} of ${v.length} got it right`:`🔒 ${v.length} of ${n} locked in`}
  return `<div class="ptrapp"><div class="ptk">🪤 SPOT THE TRAP · ${team?"TEAMS":"INDIVIDUAL"} · ${esc(T.n)}</div><div class="ptq">${esc(T.s)}</div><div class="pts">${st}</div>${rev?`<div class="pta"><b>✅ ${esc(T.a[0])}</b><br>${esc(T.w)}</div>`:""}</div>`}
 function dmQs(){const q=DMQC?Q[DMQC.q]:Q[1];if(!q)return"";const fatal=/Fatal Error/.test(q.w||"");return `<div class="dmh">${q.kb?"WHICH KB?":q.t=="ID"?"IDENTIFICATION":"SECURITY VERIFICATION"} · AISYAH</div><div class="dmc">${fatal?`<span class="dmf">Fatal Error</span>`:""}<b>${esc(q.s)}</b><p>${esc(q.q||"")}</p>${q.a.map((a,i)=>`<div class="dmo${i==0?" ok":""}">${i==0?"✓ ":""}${esc(a)}</div>`).join("")}</div><div class="dmc"><b>Why</b><p>${esc(whyW(q))}</p>${sayH(q)}</div>`}
+
+/* ===== Demo step picker on the laptop (chip + list + [ ] . keys) ===== */
+let DMCH=null,DMOPEN=false;
+const dmVw=n=>[1,2,3,4,9].includes(n)?"📺":[11,12,13,14,15].includes(n)?"📱":n>=28?"🖥":"📺📱";
+const dmVwName=n=>[1,2,3,4,9].includes(n)?"Room screen":[11,12,13,14,15].includes(n)?"Phone":n>=28?"Dashboard":"Room + phone";
+const dmNums=()=>DMSTEPS.filter(x=>typeof x[0]=="number").map(x=>x[0]);
+function dmJump(n){if(!demoOk())return;if(DML===null){const d=demoDoc();DML=d?d.n:0}DMOPEN=false;demoGo(n);dmChipDraw()}
+function dmStep(dx){const a=dmNums(),i=a.indexOf(DMSTEP),n=i<0?(dx>0?a[0]:null):a[Math.max(0,Math.min(a.length-1,i+dx))];if(n!=null)dmJump(n)}
+function dmChipOn(){return PRESON&&!PRESHIDE&&demoOk()&&(DMSHOW||DMSTEP>0)}
+function dmChipDraw(){
+ if(!dmChipOn()){if(DMCH){DMCH.remove();DMCH=null}DMOPEN=false;return}
+ if(!DMCH){DMCH=document.createElement("div");DMCH.id="dmchip";document.body.appendChild(DMCH)}
+ const a=dmNums(),n=DMSTEP,sig=n+"|"+DMOPEN;if(DMCH.dataset.sig==sig)return;DMCH.dataset.sig=sig;
+ const lab=n>0?`Step ${n} of ${a.length} · ${dmVw(n)} ${dmVwName(n)}`:"Pick a demo step";
+ let l="";if(DMOPEN){l=`<div class="dmcl"><div class="dmclh"><span>🧪 Demo tour · tap a step · 📺 room &nbsp;📱 phone &nbsp;🖥 dashboard</span><span>[ back · ] next · . repeat</span></div><div class="dmclc">`+DMSTEPS.filter(x=>typeof x[0]=="number").map(x=>`<div class="dmcs${x[0]==n?" on":""}" onclick="dmJump(${x[0]})"><span class="dmct">${dmVw(x[0])}</span>${x[0]}. ${esc(x[1])}</div>`).join("")+`</div></div>`}
+ DMCH.innerHTML=l+`<div class="dmcb"><button class="dmcm" onclick="DMOPEN=!DMOPEN;dmChipDraw()">🧪 ${lab} ${DMOPEN?"▴":"▾"}</button>${n>0?`<button class="dmcr" title="Tap again (cycle)" onclick="dmJump(${n})">↻</button>`:""}</div>`}
+setInterval(()=>{try{dmChipDraw()}catch(e){}},400);
+document.addEventListener("keydown",e=>{if(!(demoOk()&&(DMSHOW||DMSTEP>0)))return;if(/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName||""))return;if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key=="["){dmStep(-1);e.preventDefault()}else if(e.key=="]"){dmStep(1);e.preventDefault()}else if(e.key=="."&&DMSTEP>0){dmJump(DMSTEP);e.preventDefault()}});
 async function logout(){if(!ME||PLAYING)return;if(ROLE=="agent"&&!QUIT)return;const b=document.getElementById("lgo");
 if(!LGT){LGT=1;if(b)b.textContent=lgTxt();setTimeout(()=>{LGT=0;const x=document.getElementById("lgo");if(x)x.textContent=lgTxt()},4000);return}
 LGT=0;presKill();const fresh=ROLE!="agent"||(!ATT&&!QUIT&&!LAST);
